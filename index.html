@@ -142,6 +142,20 @@
   }
   .honesty b{color:var(--ink)}
   .stack{display:flex; flex-wrap:wrap; gap:8px; padding:0 24px 24px}
+  .project + .project{margin-top:20px}
+  .dq-row.wide{grid-template-columns:4.6rem 1fr}
+  .chart .band{fill:var(--accent); opacity:.16}
+  .chart .actual-line{fill:none; stroke:var(--bar); stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round}
+  .chart .forecast-line{fill:none; stroke:var(--accent); stroke-width:2.5; stroke-dasharray:6 4; stroke-linejoin:round; stroke-linecap:round}
+  .chart .dot{fill:var(--bar)}
+  .chart .fdot{fill:var(--accent)}
+  .chart .alert-dot{fill:var(--amber); stroke:var(--surface); stroke-width:2}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.85rem; color:var(--muted); margin-top:10px}
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .legend .sw{width:22px; height:3px; border-radius:2px; background:var(--bar); flex:none}
+  .legend .sw.fc{background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 10px); height:3px}
+  .legend .sw.band-sw{height:12px; border-radius:3px; background:var(--accent); opacity:.25}
+  .legend .sw.alert-sw{width:11px; height:11px; border-radius:50%; background:var(--amber)}
 
   /* ---------- Experience ---------- */
   .timeline{display:grid; gap:14px}
@@ -221,7 +235,7 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
         LinkedIn profile
       </a>
-      <a class="btn btn-ghost" href="#project">See featured project</a>
+      <a class="btn btn-ghost" href="#project">See projects</a>
     </div>
   </div>
 </header>
@@ -270,7 +284,7 @@
   </section>
 
   <section id="project" aria-labelledby="project-h">
-    <div class="sec-head"><h2 id="project-h">Featured project</h2><span class="rule"></span></div>
+    <div class="sec-head"><h2 id="project-h">Projects</h2><span class="rule"></span></div>
     <article class="card project">
       <div class="project-top">
         <span class="badge">Built Dec 2026 · Synthetic data</span>
@@ -324,6 +338,66 @@
         <li>Power BI-ready CSVs</li>
         <li>Data-quality log</li>
         <li>HTML report</li>
+      </ul>
+    </article>
+
+    <article class="card project">
+      <div class="project-top">
+        <span class="badge">Project 2 · Built Dec 2026 · Synthetic data</span>
+        <h3>Sales Forecasting &amp; Anomaly Alerts</h3>
+        <p class="lede">Finance and operations teams plan stock, staffing and cash flow from monthly sales, but a single-point forecast with no range invites false confidence — and without an expected range, every dip becomes a fire drill. Built on the same synthetic monthly KPIs as the pipeline above (23 months, reconciled to transaction level), this project forecasts revenue and orders six months ahead with prediction intervals, validates the model by backtesting before trusting it, and raises an alert when an actual falls outside the expected range. No employer or customer data was used.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="n">3.3%</span><span class="l">revenue backtest MAPE, Jun–Nov 2026 held out (seasonal-naive: 6.2%)</span></div>
+        <div class="stat"><span class="n">6 / 6</span><span class="l">held-out revenue actuals inside the 95% prediction interval</span></div>
+        <div class="stat"><span class="n">£981,816</span><span class="l">forecast revenue, Dec 2026 – May 2027 (~4,558 orders)</span></div>
+        <div class="stat"><span class="n">2 alerts</span><span class="l">from 46 anomaly checks across 23 months</span></div>
+      </div>
+
+      <div class="pipeline" aria-label="Forecasting method">
+        <span class="step">Calendar normalisation (per-day rate)</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="step">Linear trend model</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="step">6-month backtest vs benchmarks</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="step">80% / 95% prediction intervals</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="step">Anomaly alerts</span>
+      </div>
+
+      <div class="dq">
+        <h4>Backtest evidence — model selection, not assertion</h4>
+        <div class="dq-rows">
+          <div class="dq-row wide"><span class="count">3.3%</span><span class="what"><b>Revenue MAPE</b> for the trend model (RMSE £7,152), roughly half the seasonal-naive error of 6.2% (RMSE £11,982)</span></div>
+          <div class="dq-row wide"><span class="count">3.7%</span><span class="what"><b>Orders MAPE</b>, ahead of seasonal-naive (4.4%) and mean-per-day (4.3%) on MAPE</span></div>
+          <div class="dq-row wide"><span class="count">Rejected</span><span class="what"><b>Holt-Winters and Fourier seasonality</b> were prototyped and backtested worse on 23 months of history — seasonal models overfit a short series, so the simpler, explainable trend model won</span></div>
+          <div class="dq-row wide"><span class="count">2 / 46</span><span class="what"><b>Anomaly alerts:</b> Nov 2025 revenue +10.5% above expected (above the 95% interval) and Sep 2026 orders −8.3% below expected — close to the ~5% rate a 95% interval implies, so the threshold is calibrated, not crying wolf</span></div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-head">
+          <h4 id="forecast-title">Monthly revenue — actuals, forecast &amp; 95% interval (synthetic)</h4>
+        </div>
+        <svg class="chart" id="forecast-chart" viewBox="0 0 720 260" role="img" aria-labelledby="forecast-title forecast-desc"></svg>
+        <p class="sr-only" id="forecast-desc">Line chart of monthly synthetic revenue from January 2025 to November 2026, with a dashed forecast from December 2026 to May 2027 totalling £981,816 inside a 95% prediction interval band. November 2025 is marked as an anomaly alert, 10.5% above expected.</p>
+        <div class="legend" aria-hidden="true">
+          <span><span class="sw"></span>Actual revenue</span>
+          <span><span class="sw fc"></span>Forecast</span>
+          <span><span class="sw band-sw"></span>95% prediction interval</span>
+          <span><span class="sw alert-sw"></span>Anomaly alert (Nov 25)</span>
+        </div>
+        <p class="chart-note">February's lower forecast (£151,219) is the calendar effect — 28 days, not predicted weak trading — because the model fits a per-day rate and multiplies by days in month. Planning on the interval, not the point: “expect ~£168k in December; plan cash for £150k–£187k” is decision-ready, “£168,177” alone is not.</p>
+      </div>
+
+      <p class="honesty"><b>Honest limits.</b> The trend explains little of the variation (R² = 0.09 for revenue, 0.10 for orders): this series is mostly month-to-month noise around a gently declining rate, which is exactly why the intervals matter more than the point forecasts. AI assistance was used to draft code faster; verification stayed human — monthly KPIs reconciled to transaction level, model choices settled by backtest evidence, and every number above taken from the actual run output.</p>
+
+      <ul class="chips stack" aria-label="Project stack and skills">
+        <li class="core">Python / pandas</li>
+        <li class="core">NumPy / SciPy</li>
+        <li class="core">Forecasting</li>
+        <li>Backtesting</li>
+        <li>Anomaly detection</li>
+        <li>SQL (equivalent queries)</li>
+        <li>Data visualisation</li>
       </ul>
     </article>
   </section>
@@ -547,6 +621,72 @@
   btnRevenue.addEventListener("click", function(){ setMetric("revenue"); });
   btnOrders.addEventListener("click", function(){ setMetric("orders"); });
   render("revenue");
+
+  // Project 2: forecast output (forecast.csv), Dec 2026 – May 2027.
+  var forecast = [
+    {m:"2026-12", v:168177, lo:149715, hi:186639},
+    {m:"2027-01", v:167799, lo:149146, hi:186452},
+    {m:"2027-02", v:151219, lo:134187, hi:168252},
+    {m:"2027-03", v:167043, lo:147969, hi:186118},
+    {m:"2027-04", v:161289, lo:142608, hi:179971},
+    {m:"2027-05", v:166288, lo:146742, hi:185833}
+  ];
+  (function renderForecast(){
+    var fsvg = document.getElementById("forecast-chart");
+    if (!fsvg) return;
+    var all = data.map(function(d){ return {m:d.m, v:d.revenue, actual:true}; })
+      .concat(forecast.map(function(d){ return {m:d.m, v:d.v, lo:d.lo, hi:d.hi, actual:false}; }));
+    var yMin = 120000, yMax = 200000;
+    function X(i){ return padL + (i / (all.length - 1)) * plotW; }
+    function Y(v){ return padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH; }
+    function el(name, attrs){
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      fsvg.appendChild(n);
+      return n;
+    }
+    [120000,140000,160000,180000,200000].forEach(function(val){
+      el("line", {x1:padL, x2:W-padR, y1:Y(val), y2:Y(val), "class":"grid"});
+      var t = el("text", {x:padL-8, y:Y(val)+3, "text-anchor":"end"});
+      t.textContent = "£" + Math.round(val/1000) + "k";
+    });
+    // 95% interval band over the forecast horizon, anchored at last actual.
+    var start = data.length - 1;
+    var bandPts = [];
+    for (var i = start; i < all.length; i++){
+      var hi = all[i].actual ? all[i].v : all[i].hi;
+      bandPts.push(X(i).toFixed(1) + "," + Y(hi).toFixed(1));
+    }
+    for (var j = all.length - 1; j >= start; j--){
+      var lo = all[j].actual ? all[j].v : all[j].lo;
+      bandPts.push(X(j).toFixed(1) + "," + Y(lo).toFixed(1));
+    }
+    el("polygon", {points:bandPts.join(" "), "class":"band"});
+    function line(from, to, cls){
+      var pts = [];
+      for (var i = from; i <= to; i++) pts.push(X(i).toFixed(1) + "," + Y(all[i].v).toFixed(1));
+      el("polyline", {points:pts.join(" "), "class":cls});
+    }
+    line(0, start, "actual-line");
+    line(start, all.length - 1, "forecast-line");
+    all.forEach(function(d, i){
+      var isAlert = d.m === "2025-11";
+      var c = el("circle", {
+        cx:X(i), cy:Y(d.v), r:isAlert ? 6 : 3.2,
+        "class": isAlert ? "alert-dot" : (d.actual ? "dot" : "fdot")
+      });
+      var title = document.createElementNS(NS, "title");
+      title.textContent = monthLabel(d.m) + ": " + (d.actual
+        ? "£" + d.v.toLocaleString("en-GB") + (isAlert ? " — anomaly alert, +10.5% above expected" : "")
+        : "forecast £" + d.v.toLocaleString("en-GB") + " (95% interval £" +
+          d.lo.toLocaleString("en-GB") + "–£" + d.hi.toLocaleString("en-GB") + ")");
+      c.appendChild(title);
+      if (i % 4 === 0 || i === all.length - 1){
+        var xl = el("text", {x:X(i), y:H-padB+18, "text-anchor": i === all.length - 1 ? "end" : "middle"});
+        xl.textContent = monthLabel(d.m);
+      }
+    });
+  })();
 
   var copyBtn = document.getElementById("copy-email");
   var copyNote = document.getElementById("copy-note");
