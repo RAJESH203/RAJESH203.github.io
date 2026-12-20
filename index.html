@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Rajesh Reddy — Data Analyst. SQL, Python, Power BI, Tableau, Excel/VBA automation. KPI/MI reporting and data quality. MSc Big Data Analytics." />
+<link rel="icon" href="data:," />
+<title>Rajesh Reddy — Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7f9; --surface:#ffffff; --surface2:#eaf0f4;
+    --ink:#10222e; --muted:#4c6272; --faint:#7d93a3;
+    --line:#d7e1e8; --navy:#0d2c44; --navy-ink:#eaf3f9;
+    --accent:#0e7c6b; --accent-ink:#ffffff; --accent-soft:#e0f1ed;
+    --amber:#c97b12; --amber-soft:#fbf0dd;
+    --bar:#1a6f8e; --bar-hi:#0e7c6b;
+    --shadow:0 1px 2px rgba(16,34,46,.06),0 10px 30px -18px rgba(16,34,46,.35);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b141b; --surface:#12202b; --surface2:#182b3a;
+      --ink:#e8f1f6; --muted:#a7bcc9; --faint:#7d96a8;
+      --line:#233a4a; --navy:#0a2236; --navy-ink:#eaf3f9;
+      --accent:#2cb79c; --accent-ink:#06231c; --accent-soft:#123b33;
+      --amber:#e8a54b; --amber-soft:#3a2c14;
+      --bar:#3d9dbf; --bar-hi:#2cb79c;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -18px rgba(0,0,0,.8);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif; line-height:1.12; margin:0}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--navy); color:var(--navy-ink); padding:44px 0 36px}
+  .hero .kicker{
+    font-family:"IBM Plex Mono",monospace; font-size:.78rem; letter-spacing:.14em;
+    text-transform:uppercase; color:#8fc7b8; margin:0 0 14px;
+  }
+  .hero h1{font-size:clamp(2.3rem,7vw,3.6rem); font-weight:800; letter-spacing:-.02em}
+  .hero .full-name{color:#b9d2e2; font-size:.95rem; margin:6px 0 0}
+  .hero .headline{font-size:clamp(1.02rem,2.6vw,1.2rem); font-weight:600; margin:18px 0 0; max-width:46rem}
+  .hero .sub{color:#b9d2e2; margin:10px 0 0; max-width:44rem}
+  .hero-stats{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:28px}
+  @media(min-width:720px){ .hero-stats{grid-template-columns:repeat(4,1fr)} }
+  .hstat{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:14px 16px}
+  .hstat .n{font-family:"Archivo",sans-serif; font-size:1.55rem; font-weight:800; display:block}
+  .hstat .l{font-size:.82rem; color:#b9d2e2}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:48px;
+    padding:12px 22px; border-radius:999px; font-weight:700; font-size:.98rem;
+    text-decoration:none; border:1px solid transparent; cursor:pointer;
+    font-family:inherit; transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent); color:var(--accent-ink)}
+  .hero .btn-primary{background:#2cb79c; color:#05231c}
+  .btn-ghost{background:transparent; color:var(--navy-ink); border-color:rgba(255,255,255,.4)}
+  .btn-outline{background:transparent; color:var(--ink); border-color:var(--line)}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0 8px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:20px}
+  .sec-head h2{font-size:clamp(1.45rem,4vw,1.9rem); font-weight:800; letter-spacing:-.01em}
+  .sec-head .rule{flex:1; height:1px; background:var(--line)}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px}
+  .about p{margin:0 0 14px; max-width:48rem}
+  .about p:last-child{margin-bottom:0}
+  .about strong{color:var(--ink)}
+
+  /* ---------- Skills ---------- */
+  .skill-groups{display:grid; gap:14px}
+  @media(min-width:820px){ .skill-groups{grid-template-columns:1fr 1fr} }
+  .skill-group h3{font-size:1rem; font-weight:700; margin-bottom:12px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+  .chips li{
+    background:var(--surface2); border:1px solid var(--line); border-radius:999px;
+    padding:6px 14px; font-size:.9rem; font-weight:600;
+  }
+  .chips li.core{background:var(--accent-soft); border-color:transparent; color:var(--ink)}
+
+  /* ---------- Project ---------- */
+  .project{padding:0; overflow:hidden}
+  .project-top{padding:26px 24px 0}
+  .badge{
+    display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.72rem;
+    letter-spacing:.1em; text-transform:uppercase; font-weight:600;
+    background:var(--amber-soft); color:var(--amber); border-radius:999px; padding:5px 12px;
+  }
+  .project h3{font-size:clamp(1.3rem,3.6vw,1.7rem); font-weight:800; margin:14px 0 10px}
+  .project .lede{color:var(--muted); margin:0; max-width:48rem}
+  .stat-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; padding:22px 24px 0}
+  @media(min-width:820px){ .stat-grid{grid-template-columns:repeat(4,1fr)} }
+  .stat{background:var(--surface2); border-radius:14px; padding:16px}
+  .stat .n{font-family:"Archivo",sans-serif; font-size:1.6rem; font-weight:800; display:block; letter-spacing:-.01em}
+  .stat .l{font-size:.83rem; color:var(--muted)}
+  .pipeline{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:22px 24px 0; font-size:.88rem; font-weight:600}
+  .pipeline .step{background:var(--accent-soft); border-radius:10px; padding:8px 13px}
+  .pipeline .arrow{color:var(--faint); font-weight:400}
+  .dq{padding:22px 24px 0}
+  .dq h4{margin:0 0 12px; font-size:.95rem; font-family:"Archivo",sans-serif}
+  .dq-rows{display:grid; gap:8px}
+  .dq-row{display:grid; grid-template-columns:3.4rem 1fr; gap:12px; align-items:baseline; font-size:.93rem}
+  .dq-row .count{font-family:"IBM Plex Mono",monospace; font-weight:600; text-align:right; color:var(--amber)}
+  .dq-row .what{color:var(--muted)}
+  .dq-row .what b{color:var(--ink); font-weight:600}
+  .chart-box{padding:24px}
+  .chart-head{display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between; margin-bottom:14px}
+  .chart-head h4{margin:0; font-size:.95rem; font-family:"Archivo",sans-serif}
+  .toggle{display:inline-flex; background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:3px}
+  .toggle button{
+    border:0; background:transparent; color:var(--muted); font:inherit; font-size:.86rem;
+    font-weight:600; padding:8px 16px; border-radius:999px; cursor:pointer; min-height:36px;
+  }
+  .toggle button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+  .chart{width:100%; height:auto; display:block}
+  .chart .bar{fill:var(--bar)}
+  .chart .bar:hover{fill:var(--bar-hi)}
+  .chart text{fill:var(--faint); font-family:"IBM Plex Mono",monospace; font-size:10px}
+  .chart .grid{stroke:var(--line); stroke-width:1}
+  .chart-note{font-size:.85rem; color:var(--faint); margin:10px 0 0}
+  .honesty{
+    margin:0 24px 24px; background:var(--surface2); border-radius:14px; padding:18px 20px;
+    font-size:.94rem; color:var(--muted);
+  }
+  .honesty b{color:var(--ink)}
+  .stack{display:flex; flex-wrap:wrap; gap:8px; padding:0 24px 24px}
+
+  /* ---------- Experience ---------- */
+  .timeline{display:grid; gap:14px}
+  .role{display:grid; gap:6px}
+  @media(min-width:820px){
+    .role{grid-template-columns:190px 1fr; gap:24px}
+    .role .when{padding-top:3px}
+  }
+  .role .when{font-family:"IBM Plex Mono",monospace; font-size:.84rem; color:var(--accent); font-weight:600}
+  .role h3{font-size:1.12rem; font-weight:700}
+  .role .org{color:var(--muted); font-weight:600; margin:2px 0 8px}
+  .role ul{margin:0; padding-left:1.15rem; color:var(--muted)}
+  .role li{margin:4px 0}
+  .role li::marker{color:var(--accent)}
+
+  /* ---------- Education / roadmap ---------- */
+  .two-col{display:grid; gap:14px}
+  @media(min-width:820px){ .two-col{grid-template-columns:1fr 1fr} }
+  .edu-item{padding:14px 0; border-bottom:1px solid var(--line)}
+  .edu-item:first-child{padding-top:0}
+  .edu-item:last-child{border-bottom:0; padding-bottom:0}
+  .edu-item h3{font-size:1.05rem; font-weight:700}
+  .edu-item p{margin:3px 0 0; color:var(--muted); font-size:.94rem}
+  .roadmap{margin:0; padding:0; list-style:none; display:grid; gap:14px}
+  .roadmap li{display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start}
+  .roadmap .dot{
+    width:26px; height:26px; border-radius:50%; flex:none; margin-top:1px;
+    background:var(--amber-soft); color:var(--amber);
+    display:grid; place-items:center; font-family:"IBM Plex Mono",monospace;
+    font-size:.75rem; font-weight:600;
+  }
+  .roadmap b{display:block}
+  .roadmap span{color:var(--muted); font-size:.93rem}
+  .in-progress{
+    font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--amber); font-weight:600;
+  }
+
+  /* ---------- Availability / contact ---------- */
+  .contact-card{background:var(--navy); color:var(--navy-ink); border:0}
+  .contact-card h2{color:var(--navy-ink)}
+  .avail{display:grid; gap:12px; margin:0 0 24px; padding:0; list-style:none}
+  @media(min-width:720px){ .avail{grid-template-columns:1fr 1fr} }
+  .avail li{display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; font-size:.97rem}
+  .avail svg{width:20px;height:20px;margin-top:2px;color:#8fc7b8;flex:none}
+  .avail b{display:block}
+  .avail span{color:#b9d2e2}
+  .contact-card .btn-primary{background:#2cb79c; color:#05231c}
+  .copy-note{font-size:.88rem; color:#8fc7b8; margin:14px 0 0; min-height:1.3em}
+  footer{padding:34px 0 44px; color:var(--faint); font-size:.88rem; text-align:center}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Portfolio · Data Analytics</p>
+    <h1>Rajesh Reddy</h1>
+    <p class="full-name">Rajeswara Reddy Rachamala · Sheffield, UK</p>
+    <p class="headline">Data Analyst | SQL, Python, Power BI (DAX, Power Query), Tableau, Excel/VBA Automation</p>
+    <p class="sub">KPI/MI reporting and data quality, backed by an MSc in Big Data Analytics. Six-plus years turning operational and customer data into reporting stakeholders can trust — and automating the manual work behind it.</p>
+
+    <div class="hero-stats">
+      <div class="hstat"><span class="n">6+ years</span><span class="l">data analysis experience</span></div>
+      <div class="hstat"><span class="n">1M+</span><span class="l">records analysed at Infosys</span></div>
+      <div class="hstat"><span class="n">3 sectors</span><span class="l">financial services, hospitality, IT services</span></div>
+      <div class="hstat"><span class="n">1 week</span><span class="l">notice period</span></div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:rajes199920@gmail.com?subject=Data%20Analyst%20role%20%E2%80%94%20Rajesh%20Reddy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Email Rajesh
+      </a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/rajesh-reddy-65259a126/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        LinkedIn profile
+      </a>
+      <a class="btn btn-ghost" href="#project">See featured project</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="about" aria-labelledby="about-h">
+    <div class="sec-head"><h2 id="about-h">About</h2><span class="rule"></span></div>
+    <div class="card">
+      <p>I'm a data analyst with <strong>6+ years of experience</strong> across financial services, hospitality operations and IT services, currently working in <strong>financial services analytics</strong> — customer insight and KPI/performance reporting built on SQL, Python/pandas and Power BI/Tableau dashboards.</p>
+      <p>My strength is the unglamorous work that makes reporting trustworthy: <strong>data quality, validation, reconciliation and root-cause analysis</strong>, plus automating recurring reports with Python and Excel/VBA so stakeholders get consistent numbers without manual spreadsheet effort. At Infosys I worked with datasets of <strong>1M+ records</strong> across HR, supply chain and logistics; in hospitality I combined operational KPI reporting with audit-ready data governance.</p>
+      <p>I hold an <strong>MSc in Big Data Analytics</strong> from Sheffield Hallam University and a BE in Computer Science. I'm now building toward AI-assisted analyst workflows — using AI to draft and accelerate, with human verification keeping every number traceable.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <div class="sec-head"><h2 id="skills-h">Skills</h2><span class="rule"></span></div>
+    <div class="skill-groups">
+      <div class="card skill-group">
+        <h3>Core tools</h3>
+        <ul class="chips">
+          <li class="core">SQL</li>
+          <li class="core">Python (pandas, NumPy)</li>
+          <li class="core">Power BI</li>
+          <li class="core">DAX</li>
+          <li class="core">Power Query</li>
+          <li>Tableau</li>
+          <li>Advanced Excel</li>
+          <li>VBA / macros</li>
+          <li>SAP ECC</li>
+        </ul>
+      </div>
+      <div class="card skill-group">
+        <h3>What I do with them</h3>
+        <ul class="chips">
+          <li>KPI / MI reporting</li>
+          <li>Dashboard development</li>
+          <li>Stakeholder reporting</li>
+          <li>Data quality &amp; validation</li>
+          <li>Reconciliation</li>
+          <li>Root-cause analysis</li>
+          <li>Reporting automation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="project" aria-labelledby="project-h">
+    <div class="sec-head"><h2 id="project-h">Featured project</h2><span class="rule"></span></div>
+    <article class="card project">
+      <div class="project-top">
+        <span class="badge">Built Dec 2026 · Synthetic data</span>
+        <h3>Automated KPI Reporting &amp; Data Quality Pipeline</h3>
+        <p class="lede">Monthly KPI reporting done manually in spreadsheets is slow, inconsistent and quietly wrong — duplicates inflate orders, negative prices distort revenue, missing values vanish without a trace. This pipeline automates the whole path from raw extract to stakeholder-ready KPI report, with every data-quality decision logged, never silently dropped. No employer or customer data was used.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="n">20,050</span><span class="l">raw transaction rows ingested (Jan 2025 – Nov 2026)</span></div>
+        <div class="stat"><span class="n">19,940</span><span class="l">clean rows after de-duplication &amp; quarantine</span></div>
+        <div class="stat"><span class="n">190</span><span class="l">data-quality issues caught and logged</span></div>
+        <div class="stat"><span class="n">23 months</span><span class="l">of monthly KPIs with anomaly flags</span></div>
+      </div>
+
+      <div class="pipeline" aria-label="Pipeline stages">
+        <span class="step">Ingest</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="step">Validate</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="step">Clean layer</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="step">KPI layer</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="step">Power BI-ready outputs + HTML report</span>
+      </div>
+
+      <div class="dq">
+        <h4>What validation caught</h4>
+        <div class="dq-rows">
+          <div class="dq-row"><span class="count">50</span><span class="what"><b>Duplicate order IDs</b> — dropped, first occurrence kept</span></div>
+          <div class="dq-row"><span class="count">60</span><span class="what"><b>Negative unit prices</b> — quarantined from revenue KPIs</span></div>
+          <div class="dq-row"><span class="count">80</span><span class="what"><b>Missing regions</b> — labelled “Unknown”, kept visible</span></div>
+          <div class="dq-row"><span class="count">0</span><span class="what"><b>Unparseable dates</b> — checked, none found</span></div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-head">
+          <h4 id="chart-title">Monthly revenue (synthetic)</h4>
+          <div class="toggle" role="group" aria-label="Chart metric">
+            <button type="button" id="btn-revenue" aria-pressed="true">Revenue</button>
+            <button type="button" id="btn-orders" aria-pressed="false">Orders</button>
+          </div>
+        </div>
+        <svg class="chart" id="kpi-chart" viewBox="0 0 720 260" role="img" aria-labelledby="chart-title chart-desc"></svg>
+        <p class="sr-only" id="chart-desc">Bar chart of monthly KPI values from January 2025 to November 2026, produced by the pipeline. Totals: 17,951 completed orders, £3,895,851 synthetic revenue, £217.03 average order value.</p>
+        <p class="chart-note">Pipeline output, Jan 2025 – Nov 2026 · 17,951 completed orders · £3,895,851 synthetic revenue · £217.03 average order value · cancellation rate and month-on-month change tracked per month, with rolling anomaly flags (&gt;2 SD = “Review”).</p>
+      </div>
+
+      <p class="honesty"><b>How AI fits in — honestly.</b> AI assistance was used to draft and document code faster. Verification stayed human: row counts reconciled at each stage, every data-quality action logged, KPI logic mirrored in equivalent SQL, and every number in the report traces back to the clean layer. That is the workflow I bring to analyst roles — AI for speed, analyst judgement for trust.</p>
+
+      <ul class="chips stack" aria-label="Project stack">
+        <li class="core">Python / pandas</li>
+        <li class="core">SQL (equivalent KPI &amp; DQ logic)</li>
+        <li>Power BI-ready CSVs</li>
+        <li>Data-quality log</li>
+        <li>HTML report</li>
+      </ul>
+    </article>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <div class="sec-head"><h2 id="exp-h">Experience</h2><span class="rule"></span></div>
+    <div class="timeline">
+      <article class="card role">
+        <div class="when">Current role</div>
+        <div>
+          <h3>Data Analyst</h3>
+          <p class="org">Financial services</p>
+          <ul>
+            <li>Customer insight and KPI/performance reporting for stakeholders</li>
+            <li>SQL and Python/pandas analysis; Power BI and Tableau dashboards</li>
+            <li>Data quality checks and reporting automation to replace manual processes</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card role">
+        <div class="when">Sep 2023 – Aug 2026</div>
+        <div>
+          <h3>Data Analyst &amp; Duty Manager</h3>
+          <p class="org">Holiday Inn Express, Sheffield</p>
+          <ul>
+            <li>Operational KPI reporting for hotel performance</li>
+            <li>Power BI dashboards for management decision-making</li>
+            <li>Excel/VBA and macro automation of recurring reports</li>
+            <li>Data quality, GDPR compliance and audit readiness</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card role">
+        <div class="when">Jan 2020 – Dec 2022</div>
+        <div>
+          <h3>Data Analyst</h3>
+          <p class="org">Infosys, Chennai</p>
+          <ul>
+            <li>HR, supply chain and logistics analytics on datasets of 1M+ records</li>
+            <li>SQL, Python and Excel/VBA reporting and analysis</li>
+            <li>SAP ECC data extraction and reconciliation</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="edu-h">
+    <div class="sec-head"><h2 id="edu-h">Education &amp; what's next</h2><span class="rule"></span></div>
+    <div class="two-col">
+      <div class="card">
+        <div class="edu-item">
+          <h3>MSc Big Data Analytics</h3>
+          <p>Sheffield Hallam University</p>
+        </div>
+        <div class="edu-item">
+          <h3>BE Computer Science</h3>
+          <p>Hindustan University</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="in-progress" style="margin:0 0 14px">Currently building — in progress, not yet certified</p>
+        <ul class="roadmap">
+          <li><span class="dot">1</span><div><b>Microsoft PL-300 (Power BI)</b><span>Formalising existing Power BI, DAX and Power Query experience with the official certification.</span></div></li>
+          <li><span class="dot">2</span><div><b>Reporting automation</b><span>Extending the KPI pipeline pattern — scheduled refresh, validation alerts, stakeholder-ready outputs.</span></div></li>
+          <li><span class="dot">3</span><div><b>AI-assisted analyst workflow</b><span>Using AI to draft and accelerate analyst work, with human verification keeping every number traceable.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact-h">
+    <div class="sec-head"><h2 id="contact-h">Availability &amp; contact</h2><span class="rule"></span></div>
+    <div class="card contact-card">
+      <ul class="avail">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b>Based in Sheffield</b><span>Open to permanent roles UK-wide, including relocation.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div><b>1 week notice</b><span>Available to start quickly once an offer is agreed.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <div><b>Permanent roles</b><span>Looking for a long-term data analyst position.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><b>Right to work</b><span>Authorised to work in the UK now. Skilled Worker sponsorship is required for a new permanent role — stated upfront so there are no surprises.</span></div>
+        </li>
+      </ul>
+      <div class="cta-row" style="margin-top:0">
+        <a class="btn btn-primary" href="mailto:rajes199920@gmail.com?subject=Data%20Analyst%20role%20%E2%80%94%20Rajesh%20Reddy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          rajes199920@gmail.com
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/rajesh-reddy-65259a126/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          Connect on LinkedIn
+        </a>
+        <button class="btn btn-ghost" type="button" id="copy-email">Copy email</button>
+      </div>
+      <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  Rajesh Reddy · Data Analyst · Sheffield, UK — project figures are from synthetic data; no employer or customer data used.
+</footer>
+
+<script>
+(function(){
+  // Monthly KPI output from the pipeline run (kpi_monthly.csv), Jan 2025 – Nov 2026.
+  var data = [
+    {m:"2025-01", orders:833, revenue:190660},
+    {m:"2025-02", orders:699, revenue:145259},
+    {m:"2025-03", orders:803, revenue:174518},
+    {m:"2025-04", orders:791, revenue:175543},
+    {m:"2025-05", orders:788, revenue:167790},
+    {m:"2025-06", orders:782, revenue:165856},
+    {m:"2025-07", orders:799, revenue:175023},
+    {m:"2025-08", orders:813, revenue:172658},
+    {m:"2025-09", orders:738, revenue:160039},
+    {m:"2025-10", orders:823, revenue:181655},
+    {m:"2025-11", orders:827, revenue:185149},
+    {m:"2025-12", orders:782, revenue:173452},
+    {m:"2026-01", orders:810, revenue:172472},
+    {m:"2026-02", orders:727, revenue:149805},
+    {m:"2026-03", orders:764, revenue:166134},
+    {m:"2026-04", orders:766, revenue:166639},
+    {m:"2026-05", orders:787, revenue:176247},
+    {m:"2026-06", orders:802, revenue:175021},
+    {m:"2026-07", orders:760, revenue:162076},
+    {m:"2026-08", orders:786, revenue:171949},
+    {m:"2026-09", orders:696, revenue:154006},
+    {m:"2026-10", orders:786, revenue:169170},
+    {m:"2026-11", orders:789, revenue:164729}
+  ];
+  var svg = document.getElementById("kpi-chart");
+  var NS = "http://www.w3.org/2000/svg";
+  var W = 720, H = 260, padL = 52, padR = 8, padT = 14, padB = 34;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+
+  function fmt(metric, v){
+    return metric === "revenue" ? "£" + Math.round(v/1000) + "k" : String(v);
+  }
+  function fmtFull(metric, v){
+    return metric === "revenue"
+      ? "£" + v.toLocaleString("en-GB")
+      : v.toLocaleString("en-GB") + " orders";
+  }
+  function monthLabel(ym){
+    var names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var parts = ym.split("-");
+    return names[parseInt(parts[1],10)-1] + " " + parts[0].slice(2);
+  }
+
+  function render(metric){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var max = Math.max.apply(null, data.map(function(d){ return d[metric]; }));
+    var niceMax = metric === "revenue" ? 200000 : 900;
+    if (max > niceMax) niceMax = max;
+    var ticks = 4;
+    for (var t = 0; t <= ticks; t++){
+      var val = niceMax * t / ticks;
+      var y = padT + plotH - (val / niceMax) * plotH;
+      var line = document.createElementNS(NS, "line");
+      line.setAttribute("x1", padL); line.setAttribute("x2", W - padR);
+      line.setAttribute("y1", y); line.setAttribute("y2", y);
+      line.setAttribute("class", "grid");
+      svg.appendChild(line);
+      var label = document.createElementNS(NS, "text");
+      label.setAttribute("x", padL - 8); label.setAttribute("y", y + 3);
+      label.setAttribute("text-anchor", "end");
+      label.textContent = fmt(metric, val);
+      svg.appendChild(label);
+    }
+    var slot = plotW / data.length;
+    var barW = Math.max(8, slot * 0.62);
+    data.forEach(function(d, i){
+      var v = d[metric];
+      var h = (v / niceMax) * plotH;
+      var x = padL + i * slot + (slot - barW) / 2;
+      var y = padT + plotH - h;
+      var rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("x", x); rect.setAttribute("y", y);
+      rect.setAttribute("width", barW); rect.setAttribute("height", h);
+      rect.setAttribute("rx", 3);
+      rect.setAttribute("class", "bar");
+      var title = document.createElementNS(NS, "title");
+      title.textContent = monthLabel(d.m) + ": " + fmtFull(metric, v);
+      rect.appendChild(title);
+      svg.appendChild(rect);
+      if (i % 3 === 0 || i === data.length - 1){
+        var xl = document.createElementNS(NS, "text");
+        xl.setAttribute("x", x + barW / 2);
+        xl.setAttribute("y", H - padB + 18);
+        xl.setAttribute("text-anchor", "middle");
+        xl.textContent = monthLabel(d.m);
+        svg.appendChild(xl);
+      }
+    });
+  }
+
+  var btnRevenue = document.getElementById("btn-revenue");
+  var btnOrders = document.getElementById("btn-orders");
+  var chartTitle = document.getElementById("chart-title");
+  function setMetric(metric){
+    btnRevenue.setAttribute("aria-pressed", metric === "revenue" ? "true" : "false");
+    btnOrders.setAttribute("aria-pressed", metric === "orders" ? "true" : "false");
+    chartTitle.textContent = metric === "revenue"
+      ? "Monthly revenue (synthetic)"
+      : "Monthly completed orders (synthetic)";
+    render(metric);
+  }
+  btnRevenue.addEventListener("click", function(){ setMetric("revenue"); });
+  btnOrders.addEventListener("click", function(){ setMetric("orders"); });
+  render("revenue");
+
+  var copyBtn = document.getElementById("copy-email");
+  var copyNote = document.getElementById("copy-note");
+  copyBtn.addEventListener("click", function(){
+    var email = "rajes199920@gmail.com";
+    function done(){ copyNote.textContent = "Email copied: " + email; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, function(){
+        copyNote.textContent = "Copy didn't work here — the address is " + email;
+      });
+    } else {
+      copyNote.textContent = "The address is " + email;
+    }
+  });
+})();
+</script>
+</body>
+</html>
